@@ -5,6 +5,7 @@
 ## 含まれるもの
 - .github/ISSUE_TEMPLATE/* — バグ報告・機能要望・質問のテンプレート
 - .github/PULL_REQUEST_TEMPLATE.md — Pull Request のテンプレート
+- .github/copilot-setup-steps.yml — GitHub Copilot Coding Agent のビルド環境設定（日本語フォント含む）
 - .vscode/extensions.json, .vscode/settings.json — VSCode 推奨拡張とワークスペース設定
 - LICENSE — MIT ライセンス
 
