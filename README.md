@@ -1,30 +1,68 @@
 # Template
 
-このリポジトリは新しいプロジェクト用のテンプレートです。最小限の Issue / PR テンプレートと VSCode ワークスペース推奨設定、AI アシスタント向けの指示書を含みます。
+このリポジトリは新しいプロジェクト用のテンプレートです。AI アシスタント向けの指示書、Issue / PR テンプレート、CI/CD の雛形、エディタ設定、各種ドット・ガバナンスファイルを含みます。
 
 ## AI アシスタント運用方針
 
-このテンプレートは **Claude をメインの AI アシスタント** として利用し、**GitHub Copilot をサブツール** として併用するワークフローを想定しています。
+このテンプレートは **Claude をメインの AI アシスタント** として利用し、**Cursor / GitHub Copilot をサブツール** として併用するワークフローを想定しています。開発ルールの **正本は [`CLAUDE.md`](./CLAUDE.md)** で、各ツール向けの指示書はそれを参照する構成です。
 
-- `CLAUDE.md` — Claude 向けのメイン指示書（言語設定・PR・コミット・ブランチ運用などのルールを集約）
-- `.github/copilot-instructions.md` — Copilot 向けの補助的な指示書（`CLAUDE.md` を参照）
+| ツール | ファイル | 役割 |
+| --- | --- | --- |
+| Claude Code | [`CLAUDE.md`](./CLAUDE.md) | **正本**。すべてのルールはここに集約 |
+| 汎用 AI エージェント | [`AGENTS.md`](./AGENTS.md) | `CLAUDE.md` を参照 |
+| Cursor | [`.cursor/rules/project.mdc`](./.cursor/rules/project.mdc) | `CLAUDE.md` を参照 |
+| GitHub Copilot | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | `CLAUDE.md` を参照 |
 
 ## 含まれるもの
-- CLAUDE.md — Claude 向けメイン指示書
-- .github/copilot-instructions.md — Copilot 向け指示書（サブ）
-- .github/ISSUE_TEMPLATE/* — バグ報告・機能要望・質問のテンプレート
-- .github/PULL_REQUEST_TEMPLATE.md — Pull Request のテンプレート
-- .github/copilot-setup-steps.yml — GitHub Copilot Coding Agent のビルド環境設定（日本語フォント含む）
-- .vscode/extensions.json, .vscode/settings.json — VSCode 推奨拡張とワークスペース設定
-- LICENSE — MIT ライセンス
+
+### AI 向け指示書
+- `CLAUDE.md` — 正本
+- `AGENTS.md` — 汎用エージェント向け
+- `.cursor/rules/project.mdc` — Cursor 向け
+- `.github/copilot-instructions.md` — GitHub Copilot 向け
+- `.github/copilot-setup-steps.yml` — Copilot Coding Agent のビルド環境（日本語フォント）
+
+### Issue / PR
+- `.github/ISSUE_TEMPLATE/` — バグ報告 / 機能要望 / 質問テンプレート
+- `.github/PULL_REQUEST_TEMPLATE.md` — PR テンプレート（日本語）
+- `.github/CODEOWNERS` — レビュー自動アサイン
+- `CONTRIBUTING.md` / `SECURITY.md` — 貢献ガイドとセキュリティポリシー
+
+### CI/CD
+- `.github/workflows/ci.yml` — push / PR 時の lint / typecheck / test / build（言語非依存の雛形）
+- `.github/workflows/actionlint.yml` — workflow 自体の Lint
+- `.github/workflows/codeql.yml` — セキュリティスキャン（言語確定後に有効化）
+- `.github/workflows/release-drafter.yml` + `.github/release-drafter.yml` — リリースノート自動生成
+- `.github/workflows/screenshot.yml` — PR スクリーンショット用 Playwright 雛形
+- `.github/dependabot.yml` — 依存関係の自動更新
+
+### 環境差異の吸収
+- `.editorconfig` — エディタ間のインデント／改行統一
+- `.gitattributes` — テキスト/バイナリ・改行コードの正規化
+- `.gitignore` — OS / 言語 / ビルド成果物
+- `.vscode/extensions.json`, `.vscode/settings.json` — VSCode 推奨拡張・設定
+
+### その他
+- `LICENSE` — MIT
 
 ## 使い方
-1. このテンプレートをクローンまたはフォークしてください。
-2. README の "置き換え" が必要な箇所（プロジェクト名や説明）を編集してください。
-3. 必要に応じてサンプルの starter ファイル (package.json / pyproject.toml 等) を追加してください。
+
+1. このテンプレートから新しいリポジトリを作成（GitHub の **Use this template** ボタン、または clone）。
+2. `README.md`、`CODEOWNERS`、`LICENSE` のプロジェクト名や著作権者を書き換える。
+3. 言語/フレームワークが決まったら以下を有効化:
+   - `.github/workflows/ci.yml` の TODO コメントを実コマンドに差し替え
+   - `.github/workflows/codeql.yml` の `if: ${{ false }}` を外し、`matrix.language` を設定
+   - `.github/workflows/screenshot.yml` の `if: ${{ false }}` を外し、Playwright を導入
+   - `.github/dependabot.yml` の対応する `package-ecosystem` のコメントアウトを外す
+4. **リポジトリ作成後の手動設定**（テンプレートに含められないため `README` で案内）:
+   - `main` ブランチ保護ルールを設定（PR 必須、CI パス必須、force push 禁止）
+   - GitHub Actions の権限を `Read and write` 許可（Release Drafter 用）
+   - Secret スキャン / Dependabot Alerts を有効化
 
 ## VSCode 環境
-このテンプレートは VSCode をエディタとして使うワークフローを想定しています。.vscode/extensions.json に記載された拡張をおすすめします。
+
+VSCode をエディタとして使うワークフローを想定しています。`.vscode/extensions.json` に記載の拡張をインストールすると、Lint / Format / Spell check が即座に動きます。
 
 ## ライセンス
+
 MIT

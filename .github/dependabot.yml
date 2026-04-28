@@ -1,0 +1,52 @@
+# Dependabot 設定
+#
+# テンプレート初期状態では GitHub Actions の更新のみ有効化しています。
+# 実プロジェクトで言語が確定したら、対応する package-ecosystem を有効化してください。
+# Dependabot ではなく Renovate を使う場合は本ファイルを削除し、`renovate.json` を追加してください。
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # TODO: npm を使う場合は有効化
+  # - package-ecosystem: "npm"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   labels:
+  #     - "dependencies"
+  #   commit-message:
+  #     prefix: "chore"
+  #     include: "scope"
+  #   groups:
+  #     dev-dependencies:
+  #       dependency-type: "development"
+
+  # TODO: pip を使う場合は有効化
+  # - package-ecosystem: "pip"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   labels:
+  #     - "dependencies"
+
+  # TODO: Docker を使う場合は有効化
+  # - package-ecosystem: "docker"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   labels:
+  #     - "dependencies"
