@@ -4,22 +4,22 @@
 
 ## AI アシスタント運用方針
 
-このテンプレートは **Claude をメインの AI アシスタント** として利用し、**Cursor / GitHub Copilot をサブツール** として併用するワークフローを想定しています。開発ルールの **正本は [`CLAUDE.md`](./CLAUDE.md)** で、各ツール向けの指示書はそれを参照する構成です。
+このテンプレートは **Claude をメインの AI アシスタント** として利用し、**Cursor / GitHub Copilot をサブツール** として併用するワークフローを想定しています。開発ルールの **正本は [`AGENTS.md`](./AGENTS.md)** で、各ツール向けの指示書はそれを参照する構成です。
 
 | ツール | ファイル | 役割 |
 | --- | --- | --- |
-| Claude Code | [`CLAUDE.md`](./CLAUDE.md) | **正本**。すべてのルールはここに集約 |
-| 汎用 AI エージェント | [`AGENTS.md`](./AGENTS.md) | `CLAUDE.md` を参照 |
-| Cursor | [`.cursor/rules/project.mdc`](./.cursor/rules/project.mdc) | `CLAUDE.md` を参照 |
-| GitHub Copilot | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | `CLAUDE.md` を参照 |
+| 汎用 AI エージェント | [`AGENTS.md`](./AGENTS.md) | **正本**。すべてのルールはここに集約 |
+| Claude Code | [`CLAUDE.md`](./CLAUDE.md) | `AGENTS.md` を参照 |
+| Cursor | [`.cursor/rules/project.mdc`](./.cursor/rules/project.mdc) | `AGENTS.md` を参照 |
+| GitHub Copilot | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | `AGENTS.md` を参照 |
 
 ## 含まれるもの
 
 ### AI 向け指示書
-- `CLAUDE.md` — 正本
-- `AGENTS.md` — 汎用エージェント向け
-- `.cursor/rules/project.mdc` — Cursor 向け
-- `.github/copilot-instructions.md` — GitHub Copilot 向け
+- `AGENTS.md` — **正本**（汎用 AI エージェント向け）
+- `CLAUDE.md` — Claude Code 向け（`AGENTS.md` を参照）
+- `.cursor/rules/project.mdc` — Cursor 向け（`AGENTS.md` を参照）
+- `.github/copilot-instructions.md` — GitHub Copilot 向け（`AGENTS.md` を参照）
 - `.github/copilot-setup-steps.yml` — Copilot Coding Agent のビルド環境（日本語フォント）
 
 ### Issue / PR
