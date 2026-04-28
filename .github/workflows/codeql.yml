@@ -1,0 +1,48 @@
+# CodeQL によるセキュリティスキャン
+#
+# 言語が確定したら `language` に対象（`javascript-typescript`, `python`, `go`,
+# `java-kotlin`, `csharp`, `ruby`, `swift`, `cpp` など）を追加してください。
+# 言語が未確定の状態ではジョブはスキップされます（matrix が空のため）。
+
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # 毎週月曜 03:17 (UTC) に定期スキャン
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    if: ${{ false }} # TODO: 言語を設定したら `true` にして有効化
+    strategy:
+      fail-fast: false
+      matrix:
+        # TODO: 対象言語を追加してください
+        # language: [javascript-typescript]
+        language: []
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: CodeQL を初期化
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+
+      - name: 自動ビルド
+        uses: github/codeql-action/autobuild@v3
+
+      - name: 解析を実行
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

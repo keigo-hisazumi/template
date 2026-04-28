@@ -1,0 +1,81 @@
+# CI ワークフロー（テンプレート）
+#
+# このリポジトリは言語/フレームワーク非依存のテンプレートです。
+# 実プロジェクトに合わせて以下の TODO 部分を有効化してください:
+#   - Node.js なら actions/setup-node + pnpm/npm/yarn のキャッシュ
+#   - Python なら actions/setup-python + pip/poetry/uv のキャッシュ
+#   - Go なら actions/setup-go
+# それぞれ `lint`, `typecheck`, `test`, `build` に相当するコマンドへ差し替えてください。
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 同一ブランチで古い実行を自動キャンセルし、CI 時間と料金を節約する
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO: 実プロジェクトに合わせて差し替え
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version-file: .nvmrc
+      #     cache: pnpm
+      # - run: pnpm install --frozen-lockfile
+      # - run: pnpm lint
+
+      - name: lint プレースホルダー
+        run: echo "TODO: lint コマンドを設定してください"
+
+  typecheck:
+    name: Type check
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO: 実プロジェクトに合わせて差し替え
+      # - run: pnpm typecheck
+
+      - name: typecheck プレースホルダー
+        run: echo "TODO: typecheck コマンドを設定してください"
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO: 実プロジェクトに合わせて差し替え
+      # - run: pnpm test -- --coverage
+
+      - name: test プレースホルダー
+        run: echo "TODO: test コマンドを設定してください"
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: [typecheck, test]
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO: 実プロジェクトに合わせて差し替え
+      # - run: pnpm build
+
+      - name: build プレースホルダー
+        run: echo "TODO: build コマンドを設定してください"
