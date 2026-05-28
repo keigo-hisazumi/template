@@ -2,7 +2,7 @@
 #
 # 言語が確定したら `language` に対象（`javascript-typescript`, `python`, `go`,
 # `java-kotlin`, `csharp`, `ruby`, `swift`, `cpp` など）を追加してください。
-# 言語が未確定の状態ではジョブはスキップされます（matrix が空のため）。
+# 現在は javascript-typescript が有効化されています。
 
 name: CodeQL
 
@@ -24,13 +24,11 @@ jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
-    if: ${{ false }} # TODO: 言語を設定したら `true` にして有効化
     strategy:
       fail-fast: false
       matrix:
-        # TODO: 対象言語を追加してください
-        # language: [javascript-typescript]
-        language: []
+        # TODO: 対象言語を必要に応じて変更・追加してください
+        language: [javascript-typescript]
     steps:
       - uses: actions/checkout@v4
 
