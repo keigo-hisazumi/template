@@ -22,25 +22,22 @@ concurrency:
 
 jobs:
   deploy:
+    if: hashFiles('package.json') != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Node.js のセットアップ
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
       - name: 依存関係のインストール
         run: npm ci
-
       - name: ビルド
         run: npm run build
         env:
           NODE_ENV: production
-
       - name: GitHub Pages へのデプロイ
         uses: peaceiris/actions-gh-pages@v4
         with:

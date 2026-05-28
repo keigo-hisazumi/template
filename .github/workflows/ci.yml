@@ -14,7 +14,6 @@ on:
   pull_request:
     branches: [main]
 
-# 同一ブランチで古い実行を自動キャンセルし、CI 時間と料金を節約する
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -25,80 +24,70 @@ permissions:
 jobs:
   lint:
     name: Lint
+    if: hashFiles('package.json') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Node.js のセットアップ
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
       - name: 依存関係のインストール
         run: npm ci
-
       - name: Lint
         run: npm run lint
 
   typecheck:
     name: Type check
-    runs-on: ubuntu-latest
+    if: hashFiles('package.json') != ''
     needs: lint
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Node.js のセットアップ
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
       - name: 依存関係のインストール
         run: npm ci
-
       - name: 型チェック
         run: npm run type-check
 
   test:
     name: Test
-    runs-on: ubuntu-latest
+    if: hashFiles('package.json') != ''
     needs: lint
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Node.js のセットアップ
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
       - name: 依存関係のインストール
         run: npm ci
-
       # TODO: テストスクリプトが存在する場合は有効化してください
-      # - name: テスト
-      #   run: npm run test:unit
-
+      # - run: npm run test:unit
       - name: test プレースホルダー
         run: echo "TODO: test コマンドを設定してください"
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    if: hashFiles('package.json') != ''
     needs: [typecheck, test]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Node.js のセットアップ
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
       - name: 依存関係のインストール
         run: npm ci
-
       - name: ビルド
         run: npm run build
         env:

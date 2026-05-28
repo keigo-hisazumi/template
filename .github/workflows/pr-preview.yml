@@ -26,7 +26,8 @@ concurrency:
 
 jobs:
   deploy-preview:
-    if: github.event.action != 'closed'
+    # package.json が存在する npm プロジェクトのみ実行
+    if: github.event.action != 'closed' && hashFiles('package.json') != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -51,7 +52,6 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          # TODO: ビルド出力ディレクトリを確認してください
           publish_dir: ./dist
           destination_dir: pr-${{ github.event.number }}
           keep_files: true
@@ -103,7 +103,7 @@ jobs:
             }
 
   cleanup-preview:
-    if: github.event.action == 'closed'
+    if: github.event.action == 'closed' && hashFiles('package.json') != ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
