@@ -31,7 +31,7 @@ steps:
 
   # TODO: 実プロジェクトに合わせて Node.js の設定を追加してください
   # - name: Node.js のセットアップ
-  #   uses: actions/setup-node@v4
+  #   uses: actions/setup-node@v7
   #   with:
   #     node-version: '22'
   #     cache: 'npm'

@@ -10,6 +10,10 @@ Thumbs.db
 # ログ・テンポラリ
 *.log
 logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 tmp/
 .cache/
 
@@ -38,6 +42,7 @@ venv/
 
 # ビルド成果物
 dist/
+dist-ssr/
 build/
 out/
 coverage/
@@ -45,11 +50,18 @@ coverage/
 .next/
 .nuxt/
 .turbo/
+# Vite が設定ファイル読み込み時に生成する一時ファイル
+*.timestamp-*-*.mjs
+
+# キャッシュ・ローカル専用ファイル
+.eslintcache
+*.local
 
 # テスト・スクリーンショット
 screenshots/
 playwright-report/
 test-results/
+__screenshots__/
 .playwright/
 
 # ツール
