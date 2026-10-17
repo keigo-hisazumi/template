@@ -20,7 +20,6 @@
 - `CLAUDE.md` — Claude Code 向け（`AGENTS.md` を参照）
 - `.cursor/rules/project.mdc` — Cursor 向け（`AGENTS.md` を参照）
 - `.github/copilot-instructions.md` — GitHub Copilot 向け（`AGENTS.md` を参照）
-- `.github/copilot-setup-steps.yml` — Copilot Coding Agent のビルド環境（日本語フォント）
 
 ### Issue / PR
 - `.github/ISSUE_TEMPLATE/` — バグ報告 / 機能要望 / 質問テンプレート
@@ -37,7 +36,6 @@
 - `.github/workflows/release-drafter.yml` + `.github/release-drafter.yml` — main へのマージごとにリリースノート草案を更新（PR タイトルの Conventional Commits プレフィックスで分類）
 - `.github/workflows/pr-title.yml` — PR タイトルが Conventional Commits 形式（例: `feat: 〜`）かを検証
 - `.github/workflows/screenshot.yml` — PR スクリーンショット用 Playwright 雛形
-- `.github/workflows/copilot-setup-steps.yml` — Copilot Coding Agent のセットアップ検証
 - `.github/dependabot.yml` — 依存関係の自動更新
 
 ### 環境差異の吸収
