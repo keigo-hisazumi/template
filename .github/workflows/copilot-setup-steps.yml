@@ -45,7 +45,7 @@ jobs:
           wget -q https://github.com/mrbvrz/segoe-ui-linux/raw/master/font/segoeuib.ttf -O segoeuib.ttf
           wget -q https://github.com/mrbvrz/segoe-ui-linux/raw/master/font/segoeuii.ttf -O segoeuii.ttf
           wget -q https://github.com/mrbvrz/segoe-ui-linux/raw/master/font/segoeuiz.ttf -O segoeuiz.ttf
-          sudo mv *.ttf /usr/share/fonts/truetype/segoe-ui/
+          sudo mv ./*.ttf /usr/share/fonts/truetype/segoe-ui/
           fc-cache -fv
 
       # TODO: 実プロジェクトに合わせて以下を有効化してください

@@ -30,11 +30,12 @@
 
 ### CI/CD
 - `.github/workflows/ci.yml` — PR 時の lint / typecheck / test / build（`package.json` がある場合のみ実行）
-- `.github/workflows/actionlint.yml` — workflow 自体の Lint
-- `.github/workflows/codeql.yml` — セキュリティスキャン（JS/TS ソースがある場合のみ実行）
+- `.github/workflows/actionlint.yml` — workflow 自体の Lint（公式バイナリをバージョン固定で実行。`.github/actionlint-matcher.json` でエラー行に注釈を付ける）
+- `.github/workflows/codeql.yml` — セキュリティスキャン（workflow 定義は常に、JS/TS は ソースがある場合のみ解析）
 - `.github/workflows/deploy.yml` — main への PR マージ時に GitHub Pages へデプロイ
 - `.github/workflows/pr-preview.yml` — PR ごとのプレビュー環境（`pr-<番号>/`）を gh-pages にデプロイし、URL と QR コードをコメント
-- `.github/workflows/release-drafter.yml` + `.github/release-drafter.yml` — リリースノート自動生成
+- `.github/workflows/release-drafter.yml` + `.github/release-drafter.yml` — main へのマージごとにリリースノート草案を更新（PR タイトルの Conventional Commits プレフィックスで分類）
+- `.github/workflows/pr-title.yml` — PR タイトルが Conventional Commits 形式（例: `feat: 〜`）かを検証
 - `.github/workflows/screenshot.yml` — PR スクリーンショット用 Playwright 雛形
 - `.github/workflows/copilot-setup-steps.yml` — Copilot Coding Agent のセットアップ検証
 - `.github/dependabot.yml` — 依存関係の自動更新
@@ -54,7 +55,7 @@
 2. `README.md`、`CODEOWNERS`、`LICENSE` のプロジェクト名や著作権者を書き換える。
 3. 言語/フレームワークが決まったら以下を有効化:
    - `.github/workflows/ci.yml` の TODO コメントを実コマンドに差し替え（`lint` / `type-check` / `build` の npm script を用意）
-   - `.github/workflows/codeql.yml` の `matrix.language` を設定（JS/TS 以外の場合は detect ジョブの判定条件も変更）
+   - `.github/workflows/codeql.yml` で JS/TS 以外の言語を解析する場合は detect ジョブの判定を追加
    - `.github/workflows/deploy.yml` / `pr-preview.yml` のベースパス変数名（既定は Vite の `VITE_BASE_PATH`）と `publish_dir` を確認
    - `.github/workflows/screenshot.yml` は Playwright 導入後、リポジトリ変数 `ENABLE_SCREENSHOT` を `true` に設定して有効化
    - `.github/dependabot.yml` の対応する `package-ecosystem` のコメントアウトを外す（typescript-eslint を使わない場合は typescript の `ignore` を削除）
