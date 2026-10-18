@@ -11,7 +11,6 @@
 | 汎用 AI エージェント | [`AGENTS.md`](./AGENTS.md) | **正本**。すべてのルールはここに集約 |
 | Claude Code | [`CLAUDE.md`](./CLAUDE.md) | `AGENTS.md` を参照 |
 | Cursor | [`.cursor/rules/project.mdc`](./.cursor/rules/project.mdc) | `AGENTS.md` を参照 |
-| GitHub Copilot | [`.github/copilot-instructions.md`](./.github/copilot-instructions.md) | `AGENTS.md` を参照 |
 
 ## 含まれるもの
 
@@ -20,7 +19,6 @@
 - `AGENTS.md` — **正本**（汎用 AI エージェント向け）
 - `CLAUDE.md` — Claude Code 向け（`AGENTS.md` を参照）
 - `.cursor/rules/project.mdc` — Cursor 向け（`AGENTS.md` を参照）
-- `.github/copilot-instructions.md` — GitHub Copilot 向け（`AGENTS.md` を参照）
 
 ### Issue / PR
 
