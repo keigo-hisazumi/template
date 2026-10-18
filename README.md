@@ -16,20 +16,24 @@
 ## 含まれるもの
 
 ### AI 向け指示書
+
 - `AGENTS.md` — **正本**（汎用 AI エージェント向け）
 - `CLAUDE.md` — Claude Code 向け（`AGENTS.md` を参照）
 - `.cursor/rules/project.mdc` — Cursor 向け（`AGENTS.md` を参照）
 - `.github/copilot-instructions.md` — GitHub Copilot 向け（`AGENTS.md` を参照）
 
 ### Issue / PR
+
 - `.github/ISSUE_TEMPLATE/` — バグ報告 / 機能要望 / 質問テンプレート
 - `.github/PULL_REQUEST_TEMPLATE.md` — PR テンプレート（日本語）
 - `.github/CODEOWNERS` — レビュー自動アサイン
 - `CONTRIBUTING.md` / `SECURITY.md` — 貢献ガイドとセキュリティポリシー
 
 ### CI/CD
+
 - `.github/workflows/ci.yml` — PR 時の lint / typecheck / test / build（`package.json` がある場合のみ実行）
 - `.github/workflows/actionlint.yml` — workflow 自体の Lint（公式バイナリをバージョン固定で実行。`.github/actionlint-matcher.json` でエラー行に注釈を付ける）
+- `.github/workflows/markdownlint.yml` — Markdown の書き方チェック（ルールは `.markdownlint-cli2.jsonc`、内容は `AGENTS.md` の「Markdown の書き方」）
 - `.github/workflows/codeql.yml` — セキュリティスキャン（workflow 定義は常に、JS/TS は ソースがある場合のみ解析）
 - `.github/workflows/deploy.yml` — main への PR マージ時に GitHub Pages へデプロイ
 - `.github/workflows/pr-preview.yml` — PR ごとのプレビュー環境（`pr-<番号>/`）を gh-pages にデプロイし、URL と QR コードをコメント
@@ -39,12 +43,15 @@
 - `.github/dependabot.yml` — 依存関係の自動更新
 
 ### 環境差異の吸収
+
 - `.editorconfig` — エディタ間のインデント／改行統一
+- `.markdownlint-cli2.jsonc` — Markdown の書き方ルール
 - `.gitattributes` — テキスト/バイナリ・改行コードの正規化
 - `.gitignore` — OS / 言語 / ビルド成果物
 - `.vscode/extensions.json`, `.vscode/settings.json` — VSCode 推奨拡張・設定
 
 ### その他
+
 - `LICENSE` — MIT
 
 ## 使い方
