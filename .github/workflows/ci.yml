@@ -8,6 +8,9 @@
 #
 # package.json が存在しない（言語未確定の）リポジトリでは detect ジョブの判定により
 # 後続ジョブをスキップします（`hashFiles` はジョブレベルの `if` では使えないため）。
+#
+# lint / type-check は `--if-present` で実行し、package.json にスクリプトがなければ何もせず成功します。
+# （Vite の雛形には `type-check` がなく、`build` の `tsc -b` が型チェックを兼ねるため）
 
 name: CI
 
@@ -61,7 +64,7 @@ jobs:
       - name: 依存関係のインストール
         run: npm ci
       - name: Lint
-        run: npm run lint
+        run: npm run lint --if-present
 
   typecheck:
     name: Type check
@@ -80,7 +83,7 @@ jobs:
       - name: 依存関係のインストール
         run: npm ci
       - name: 型チェック
-        run: npm run type-check
+        run: npm run type-check --if-present
 
   test:
     name: Test
