@@ -164,6 +164,14 @@ npx markdownlint-cli2 --fix    # 自動修正できるものを修正
 - GitHub Copilot 向けの `.github/copilot-instructions.md` は置かない（Copilot も `AGENTS.md` を読む）
 - Cursor は使わないため、`.cursor/` や `.cursorrules` などの Cursor 向けファイルは置かず、ドキュメントでも Cursor 向けの案内を書かない
 
+## PWA のステータスバーの色
+
+iOS でホーム画面に追加して開いたとき（PWA）に、ステータスバー（ヘッダーの上の時計や電池の表示がある部分）までヘッダーと同じ色にそろえます。iOS は画面上端に固定された要素の背景色をステータスバーの色に使うため、次のように書きます。
+
+- ヘッダーは `position: fixed` または `position: sticky` と `top: 0` で画面上端に置き、ヘッダー自身に背景色を指定する
+- 画面全体を `position: fixed` の要素で包む場合は、その要素の背景色もヘッダーと同じ色にし、本文側の背景色は内側の要素に指定する
+- `<meta name="theme-color">` とマニフェストの `theme_color` もヘッダーの背景色に合わせる（Android や iOS の古いバージョン向け）。ライト / ダークを切り替えるアプリでは、切り替え時に `theme-color` も更新する
+
 ## ブランチ運用ポリシー
 
 **重要**: `main` ブランチへの直接的なコミットおよびプッシュは **絶対に禁止** です。
