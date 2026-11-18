@@ -59,6 +59,7 @@
    - `.github/workflows/codeql.yml` で JS/TS 以外の言語を解析する場合は detect ジョブの判定を追加
    - `.github/workflows/deploy.yml` / `pr-preview.yml` のベースパス変数名（既定は Vite の `VITE_BASE_PATH`）と `publish_dir` を確認
    - Vite の場合は `vite.config.ts` に `base: process.env.VITE_BASE_PATH ?? '/'` を追加する（未設定だと GitHub Pages 上でアセットが 404 になり画面が真っ白になる）
+   - アイコンを使う Web アプリでは、`AGENTS.md` の「アプリのアイコン」に沿って `public/icon.svg`・`pwa-assets.config.js`・`icons` スクリプトを追加する（`npm i -D @vite-pwa/assets-generator`）
    - `.github/workflows/screenshot.yml` は Playwright 導入後、リポジトリ変数 `ENABLE_SCREENSHOT` を `true` に設定して有効化
    - `.github/dependabot.yml` の対応する `package-ecosystem` のコメントアウトを外す（typescript-eslint を使わない場合は typescript の `ignore` を削除）
 4. **リポジトリ作成後の手動設定**（テンプレートに含められないため `README` で案内）:
