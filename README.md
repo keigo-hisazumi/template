@@ -36,7 +36,6 @@
 - `scripts/publish-gh-pages.sh` — `deploy.yml` / `pr-preview.yml` から gh-pages へ公開・削除するスクリプト（同時 push で拒否されたら取り直して再試行する。本番とプレビューは concurrency group を分けているため、このスクリプトで競合を吸収する）
 - `.github/workflows/release-drafter.yml` + `.github/release-drafter.yml` — main へのマージごとにリリースノート草案を更新（PR タイトルの Conventional Commits プレフィックスで分類）
 - `.github/workflows/pr-title.yml` — PR タイトルが Conventional Commits 形式（例: `feat: 〜`）かを検証
-- `.github/workflows/screenshot.yml` — PR スクリーンショット用 Playwright 雛形
 - `.github/dependabot.yml` — 依存関係の自動更新
 
 ### 環境差異の吸収
@@ -61,7 +60,6 @@
    - `.github/workflows/deploy.yml` / `pr-preview.yml` のベースパス変数名（既定は Vite の `VITE_BASE_PATH`）と、`scripts/publish-gh-pages.sh` に渡すビルド出力ディレクトリ（既定は `./dist`）を確認
    - Vite の場合は `vite.config.ts` に `base: process.env.VITE_BASE_PATH ?? '/'` を追加する（未設定だと GitHub Pages 上でアセットが 404 になり画面が真っ白になる）
    - アイコンを使う Web アプリでは、`AGENTS.md` の「アプリのアイコン」に沿って `public/icon.svg`・`pwa-assets.config.js`・`icons` スクリプトを追加する（`npm i -D @vite-pwa/assets-generator`）
-   - `.github/workflows/screenshot.yml` は Playwright 導入後、リポジトリ変数 `ENABLE_SCREENSHOT` を `true` に設定して有効化
    - `.github/dependabot.yml` の対応する `package-ecosystem` のコメントアウトを外す（typescript-eslint を使わない場合は typescript の `ignore` を削除）
 4. **リポジトリ作成後の手動設定**（テンプレートに含められないため `README` で案内）:
    - `main` ブランチ保護ルールを設定（PR 必須、CI パス必須、force push 禁止）
