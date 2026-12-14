@@ -33,6 +33,7 @@
 - `.github/workflows/codeql.yml` — セキュリティスキャン（workflow 定義は常に、JS/TS は ソースがある場合のみ解析）
 - `.github/workflows/deploy.yml` — main への PR マージ時に GitHub Pages へデプロイ
 - `.github/workflows/pr-preview.yml` — PR ごとのプレビュー環境（`pr-<番号>/`）を gh-pages にデプロイし、URL と QR コードをコメント
+- `scripts/publish-gh-pages.sh` — `deploy.yml` / `pr-preview.yml` から gh-pages へ公開・削除するスクリプト（同時 push で拒否されたら取り直して再試行する。本番とプレビューは concurrency group を分けているため、このスクリプトで競合を吸収する）
 - `.github/workflows/release-drafter.yml` + `.github/release-drafter.yml` — main へのマージごとにリリースノート草案を更新（PR タイトルの Conventional Commits プレフィックスで分類）
 - `.github/workflows/pr-title.yml` — PR タイトルが Conventional Commits 形式（例: `feat: 〜`）かを検証
 - `.github/workflows/screenshot.yml` — PR スクリーンショット用 Playwright 雛形
@@ -57,7 +58,7 @@
 3. 言語/フレームワークが決まったら以下を有効化:
    - `.github/workflows/ci.yml` は `lint` / `type-check` / `build` の npm script を実行する（`lint` / `type-check` はスクリプトがなければスキップ、`build` は必須）。テストを追加したら Test ジョブのプレースホルダーを差し替える
    - `.github/workflows/codeql.yml` で JS/TS 以外の言語を解析する場合は detect ジョブの判定を追加
-   - `.github/workflows/deploy.yml` / `pr-preview.yml` のベースパス変数名（既定は Vite の `VITE_BASE_PATH`）と `publish_dir` を確認
+   - `.github/workflows/deploy.yml` / `pr-preview.yml` のベースパス変数名（既定は Vite の `VITE_BASE_PATH`）と、`scripts/publish-gh-pages.sh` に渡すビルド出力ディレクトリ（既定は `./dist`）を確認
    - Vite の場合は `vite.config.ts` に `base: process.env.VITE_BASE_PATH ?? '/'` を追加する（未設定だと GitHub Pages 上でアセットが 404 になり画面が真っ白になる）
    - アイコンを使う Web アプリでは、`AGENTS.md` の「アプリのアイコン」に沿って `public/icon.svg`・`pwa-assets.config.js`・`icons` スクリプトを追加する（`npm i -D @vite-pwa/assets-generator`）
    - `.github/workflows/screenshot.yml` は Playwright 導入後、リポジトリ変数 `ENABLE_SCREENSHOT` を `true` に設定して有効化
