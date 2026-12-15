@@ -60,7 +60,7 @@
    - `.github/workflows/deploy.yml` / `pr-preview.yml` のベースパス変数名（既定は Vite の `VITE_BASE_PATH`）と、`scripts/publish-gh-pages.sh` に渡すビルド出力ディレクトリ（既定は `./dist`）を確認
    - Vite の場合は `vite.config.ts` に `base: process.env.VITE_BASE_PATH ?? '/'` を追加する（未設定だと GitHub Pages 上でアセットが 404 になり画面が真っ白になる）
    - アイコンを使う Web アプリでは、`AGENTS.md` の「アプリのアイコン」に沿って `public/icon.svg`・`pwa-assets.config.js`・`icons` スクリプトを追加する（`npm i -D @vite-pwa/assets-generator`）
-   - `.github/dependabot.yml` の対応する `package-ecosystem` のコメントアウトを外す（typescript-eslint を使わない場合は typescript の `ignore` を削除）
+   - `.github/dependabot.yml` の対応する `package-ecosystem`（npm なら `package.json` を追加したタイミングで）のコメントアウトを外す（typescript-eslint を使わない場合は typescript の `ignore` を削除）。`package.json` がないまま npm を有効にすると、Dependabot が `/package.json not found` で失敗する
 4. **リポジトリ作成後の手動設定**（テンプレートに含められないため `README` で案内）:
    - `main` ブランチ保護ルールを設定（PR 必須、CI パス必須、force push 禁止）
    - GitHub Actions の権限を `Read and write` 許可（Release Drafter / GitHub Pages デプロイ / PR プレビュー用）
